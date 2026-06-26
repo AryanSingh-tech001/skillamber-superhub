@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillAmber SuperHub - Universal Student Terminal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-cream: #FAF6F0;
+            --primary-amber: #F2994A;
+            --primary-dark: #1E1E24;
+            --card-bg: #FFFFFF;
+            --text-muted: #6B6E70;
+            --border-color: #EADBC8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--primary-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Top Navigation Header Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 24px;
+            background-color: #FFF;
+            border-bottom: 1px solid var(--border-color);
+            height: 60px;
+            z-index: 10;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--primary-amber), #E27D16);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .version-badge {
+            background-color: #FDF5E6;
+            border: 1px solid var(--primary-amber);
+            color: #E27D16;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 12px;
+        }
+
+        /* Main Workspace Container */
+        .app-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 60px);
+            overflow: hidden;
+        }
+
+        /* Left Engine Workspace Grid */
+        .dashboard-panel {
+            width: 60%;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .search-area-wrapper {
+            background-color: #FFF;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .search-area-wrapper h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .search-bar-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar-box input {
+            width: 100%;
+            padding: 14px 55px 14px 20px;
+            border: 1.5px solid var(--primary-amber);
+            border-radius: 30px;
+            outline: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .search-bar-box input:focus {
+            box-shadow: 0 0 10px rgba(242, 153, 74, 0.2);
+        }
+
+        .search-icon-btn {
+            position: absolute;
+            right: 6px;
+            background-color: var(--primary-amber);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-fallback {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 10px;
+            display: none;
+        }
+
+        .search-fallback a {
+            color: #E27D16;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            background-color: #FFF;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tag.active, .tag:hover {
+            background-color: var(--primary-amber);
+            color: white;
+            border-color: var(--primary-amber);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .hub-card {
+            background-color: #FFF;
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-meta {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--primary-amber);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .hub-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-image-wrapper {
+            width: 100%;
+            height: 120px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+            background-color: #EEE;
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hub-card p.desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Right Panel Modular Chat Layout */
+        .chat-panel {
+            width: 40%;
+            background-color: #FFFFFF;
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .ai-selector-tabs {
+            display: flex;
+            background-color: #F5F5F7;
+            padding: 6px;
+            gap: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .ai-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .ai-tab.active {
+            background-color: var(--primary-dark);
+            color: #FFF;
+        }
+
+        .chat-history-window {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background-color: #FAFBFB;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message.system {
+            background-color: #EAEAEA;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .message.user {
+            background-color: var(--primary-amber);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-input-area {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: #FFF;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .chat-send-btn {
+            background-color: var(--primary-dark);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #no-results-message {
+            grid-column: span 2;
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 13px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon"></div>
+            <div class="logo-text">
+                <h1>SkillAmber</h1>
+                <span>Universal Learning Terminal</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="version-badge">Production Engine v6.0</div>
+        </div>
+    </
